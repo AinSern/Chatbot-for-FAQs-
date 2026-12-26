@@ -68,24 +68,13 @@ How can I reset my password?,Click "Forgot password" on the login page and follo
 What are your support hours?,Our support team is available Monday to Friday, 9 AM to 6 PM.
 ```
 
-## Usage
+<img width="1891" height="768" alt="Screenshot 2026-12-26 190603" src="https://github.com/user-attachments/assets/fb6a1562-31c7-43d5-84c0-474e424d8544" />
 
-Run the chatbot in the terminal:
-```bash
-python chatbot.py
-```
 
-Or launch the chat UI:
-```bash
-streamlit run app.py
-```<img width="1600" height="649" alt="image" src="https://github.com/user-attachments/assets/d9d07e93-5353-4f44-b105-b2c322f7ad55" />
-
-<img width="1600" height="668" alt="image" src="https://github.com/user-attachments/assets/37b3c913-ab01-4088-8db4-24528a45caf3" />
-<img width="1600" height="657" alt="image" src="https://github.com/user-attachments/assets/04f0ba53-5ced-4541-88b5-24efdc7bc741" />
-
-<img width="1600" height="652" alt="image" src="https://github.com/user-attachments/assets/2c82db0d-8074-4deb-87e1-2ddad499e4be" />
-<img width="1600" height="649" alt="image" src="https://github.com/user-attachments/assets/48a52de7-ceb9-4f09-9671-4003645bed4f" />
-
+<img width="62" height="2" alt="Screenshot 2026-12-26 190734" src="https://github.com/user-attachments/assets/65ae4887-3b1d-4bd5-889f-f1e67c353e0e" />
+<img width="1887" height="775" alt="Screenshot 2026-12-26 190855" src="https://github.com/user-attachments/assets/01314342-531e-48df-9dec-73fce43bd6e8" />
+<img width="1901" height="772" alt="Screenshot 2026-12-26 190836" src="https://github.com/user-attachments/assets/8b451991-9df7-47a6-9beb-2804878023dc" />
+<img width="1868" height="762" alt="Screenshot 2026-12-26 190743" src="https://github.com/user-attachments/assets/6b98edce-e63e-437a-914b-e4e43ab9bdf1" />
 
 
 
