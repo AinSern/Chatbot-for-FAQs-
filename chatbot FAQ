@@ -1,0 +1,580 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOE5z9xF07RR2+b2pWd5fb6",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/AinSern/Chatbot-for-FAQs-/blob/main/chatbot%20FAQ\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "axGFKt6lBpjF",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "9ec28ab1-612d-4736-bbb7-b71438cf49ff"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Requirement already satisfied: nltk in /usr/local/lib/python3.13/dist-packages (3.10.4)\n",
+            "Requirement already satisfied: scikit-learn in /usr/local/lib/python3.13/dist-packages (1.6.1)\n",
+            "Requirement already satisfied: gradio in /usr/local/lib/python3.13/dist-packages (6.33.1)\n",
+            "Requirement already satisfied: defusedxml in /usr/local/lib/python3.13/dist-packages (from nltk) (0.7.1)\n",
+            "Requirement already satisfied: click in /usr/local/lib/python3.13/dist-packages (from nltk) (8.5.1)\n",
+            "Requirement already satisfied: joblib in /usr/local/lib/python3.13/dist-packages (from nltk) (1.6.0)\n",
+            "Requirement already satisfied: regex>=2021.8.3 in /usr/local/lib/python3.13/dist-packages (from nltk) (2025.11.3)\n",
+            "Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from nltk) (4.67.3)\n",
+            "Requirement already satisfied: numpy>=1.19.5 in /usr/local/lib/python3.13/dist-packages (from scikit-learn) (2.4.6)\n",
+            "Requirement already satisfied: scipy>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn) (1.16.3)\n",
+            "Requirement already satisfied: threadpoolctl>=3.1.0 in /usr/local/lib/python3.13/dist-packages (from scikit-learn) (3.8.0)\n",
+            "Requirement already satisfied: anyio<5.0,>=3.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (4.16.0)\n",
+            "Requirement already satisfied: audioop-lts<=0.2.2 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.2.2)\n",
+            "Requirement already satisfied: brotli>=1.2.1 in /usr/local/lib/python3.13/dist-packages (from gradio) (1.2.1)\n",
+            "Requirement already satisfied: fastapi<1.0,>=0.115.2 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.168.1)\n",
+            "Requirement already satisfied: gradio-client==2.7.2 in /usr/local/lib/python3.13/dist-packages (from gradio) (2.7.2)\n",
+            "Requirement already satisfied: groovy~=0.1 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.1.2)\n",
+            "Requirement already satisfied: hf-gradio<1.0,>=0.4.1 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.4.1)\n",
+            "Requirement already satisfied: httpx<1.0,>=0.24.1 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.29.0)\n",
+            "Requirement already satisfied: huggingface-hub<3.0,>=1.16.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (1.33.0)\n",
+            "Requirement already satisfied: jinja2<4.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (3.1.6)\n",
+            "Requirement already satisfied: markupsafe<4.0,>=2.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (3.0.4)\n",
+            "Requirement already satisfied: meteorjson<4.0,>=3.13.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (3.13.0)\n",
+            "Requirement already satisfied: packaging in /usr/local/lib/python3.13/dist-packages (from gradio) (26.4)\n",
+            "Requirement already satisfied: pandas<4.0,>=1.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (2.2.3)\n",
+            "Requirement already satisfied: pillow<14.0,>=8.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (13.0.0)\n",
+            "Requirement already satisfied: pydantic<=3.0,>=2.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (2.14.4)\n",
+            "Requirement already satisfied: pydub<1.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.25.1)\n",
+            "Requirement already satisfied: python-multipart<1.0,>=0.0.18 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.0.34)\n",
+            "Requirement already satisfied: pytz>=2017.2 in /usr/local/lib/python3.13/dist-packages (from gradio) (2025.2)\n",
+            "Requirement already satisfied: pyyaml<7.0,>=5.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (6.0.5)\n",
+            "Requirement already satisfied: safehttpx<0.2.0,>=0.1.7 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.1.8)\n",
+            "Requirement already satisfied: semantic-version~=2.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (2.10.0)\n",
+            "Requirement already satisfied: starlette<2.0,>=1.0.1 in /usr/local/lib/python3.13/dist-packages (from gradio) (1.10.0)\n",
+            "Requirement already satisfied: tomlkit<0.15.0,>=0.12.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.14.0)\n",
+            "Requirement already satisfied: typer<1.0,>=0.12 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.29.4)\n",
+            "Requirement already satisfied: typing-extensions~=4.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (4.16.0)\n",
+            "Requirement already satisfied: uvicorn>=0.14.0 in /usr/local/lib/python3.13/dist-packages (from gradio) (0.58.0)\n",
+            "Requirement already satisfied: fsspec in /usr/local/lib/python3.13/dist-packages (from gradio-client==2.7.2->gradio) (2026.6.0)\n",
+            "Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.13/dist-packages (from anyio<5.0,>=3.0->gradio) (3.22)\n",
+            "Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.13/dist-packages (from fastapi<1.0,>=0.115.2->gradio) (0.4.5)\n",
+            "Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from fastapi<1.0,>=0.115.2->gradio) (0.0.7)\n",
+            "Requirement already satisfied: opentelemetry-api>=1.44.0 in /usr/local/lib/python3.13/dist-packages (from fastapi<1.0,>=0.115.2->gradio) (1.45.2)\n",
+            "Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1.0,>=0.24.1->gradio) (2026.11.20)\n",
+            "Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1.0,>=0.24.1->gradio) (1.0.9)\n",
+            "Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1.0,>=0.24.1->gradio) (0.16.0)\n",
+            "Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<3.0,>=1.16.0->gradio) (4.6.1)\n",
+            "Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<3.0,>=1.16.0->gradio) (1.8.2)\n",
+            "Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.13/dist-packages (from pandas<4.0,>=1.0->gradio) (2.9.0.post0)\n",
+            "Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.13/dist-packages (from pandas<4.0,>=1.0->gradio) (2026.6)\n",
+            "Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic<=3.0,>=2.0->gradio) (0.8.0)\n",
+            "Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.13/dist-packages (from pydantic<=3.0,>=2.0->gradio) (2.50.5)\n",
+            "Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer<1.0,>=0.12->gradio) (1.5.4)\n",
+            "Requirement already satisfied: rich>=13.8.0 in /usr/local/lib/python3.13/dist-packages (from typer<1.0,>=0.12->gradio) (13.9.4)\n",
+            "Requirement already satisfied: cloudpickle>=3.0 in /usr/local/lib/python3.13/dist-packages (from joblib->nltk) (3.1.3)\n",
+            "Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.8.2->pandas<4.0,>=1.0->gradio) (1.17.0)\n",
+            "Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.8.0->typer<1.0,>=0.12->gradio) (4.4.0)\n",
+            "Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.8.0->typer<1.0,>=0.12->gradio) (2.21.0)\n",
+            "Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0,>=0.12->gradio) (0.1.2)\n"
+          ]
+        }
+      ],
+      "source": [
+        "!pip install nltk scikit-learn gradio"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import nltk\n",
+        "import re\n",
+        "import numpy as np\n",
+        "import gradio as gr\n",
+        "\n",
+        "from nltk.corpus import stopwords\n",
+        "from nltk.stem import WordNetLemmatizer\n",
+        "\n",
+        "from sklearn.feature_extraction.text import TfidfVectorizer\n",
+        "from sklearn.metrics.pairwise import cosine_similarity\n",
+        "\n",
+        "print(\"All libraries imported successfully!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1fGOCuYMfVCL",
+        "outputId": "2480ceb6-e7f1-4063-bc70-8b2b7c635e95"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "All libraries imported successfully!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "nltk.download('punkt')\n",
+        "nltk.download('punkt_tab')\n",
+        "nltk.download('stopwords')\n",
+        "nltk.download('wordnet')\n",
+        "nltk.download('omw-1.4')\n",
+        "\n",
+        "print(\"NLTK resources downloaded successfully!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "o5jly1zJfakO",
+        "outputId": "3baa0649-05e6-4b86-cd9a-f35ce814e171"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stderr",
+          "text": [
+            "[nltk_data] Downloading package punkt to /root/nltk_data...\n",
+            "[nltk_data]   Unzipping tokenizers/punkt.zip.\n",
+            "[nltk_data] Downloading package punkt_tab to /root/nltk_data...\n",
+            "[nltk_data]   Unzipping tokenizers/punkt_tab.zip.\n",
+            "[nltk_data] Downloading package punkt_tab to /root/nltk_data...\n",
+            "[nltk_data]   Package punkt_tab is already up-to-date!\n",
+            "[nltk_data] Downloading package stopwords to /root/nltk_data...\n",
+            "[nltk_data]   Unzipping corpora/stopwords.zip.\n",
+            "[nltk_data] Downloading package wordnet to /root/nltk_data...\n",
+            "[nltk_data]   Unzipping corpora/wordnet.zip.\n",
+            "[nltk_data] Downloading package omw-1.4 to /root/nltk_data...\n",
+            "[nltk_data]   Unzipping corpora/omw-1.4.zip.\n"
+          ]
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "NLTK resources downloaded successfully!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "faqs = [\n",
+        "    {\n",
+        "        \"question\": \"What is Artificial Intelligence?\",\n",
+        "        \"answer\": \"Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that normally require human intelligence.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is Machine Learning?\",\n",
+        "        \"answer\": \"Machine Learning is a subset of AI that allows computers to learn from data and improve their performance without being explicitly programmed.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is Deep Learning?\",\n",
+        "        \"answer\": \"Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is Natural Language Processing?\",\n",
+        "        \"answer\": \"Natural Language Processing (NLP) is a field of AI that helps computers understand, interpret, and process human language.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is Python?\",\n",
+        "        \"answer\": \"Python is a popular high-level programming language used in AI, Machine Learning, web development, and data science.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is a Neural Network?\",\n",
+        "        \"answer\": \"A Neural Network is a machine learning model inspired by the human brain. It consists of interconnected nodes that process information.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is supervised learning?\",\n",
+        "        \"answer\": \"Supervised Learning is a machine learning technique where a model learns from labeled training data.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is unsupervised learning?\",\n",
+        "        \"answer\": \"Unsupervised Learning is a machine learning technique where a model discovers patterns and relationships in data without labeled outputs.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is a chatbot?\",\n",
+        "        \"answer\": \"A chatbot is a software application that communicates with users through text or voice using predefined rules or AI techniques.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is Computer Vision?\",\n",
+        "        \"answer\": \"Computer Vision is a field of AI that enables computers to interpret and understand images and videos.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is a dataset?\",\n",
+        "        \"answer\": \"A dataset is a collection of related information used for training, testing, and evaluating machine learning models.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is classification?\",\n",
+        "        \"answer\": \"Classification is a supervised machine learning technique used to assign data into predefined categories.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is regression?\",\n",
+        "        \"answer\": \"Regression is a supervised machine learning technique used to predict continuous numerical values.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is overfitting?\",\n",
+        "        \"answer\": \"Overfitting occurs when a machine learning model learns training data too closely and performs poorly on unseen data.\"\n",
+        "    },\n",
+        "    {\n",
+        "        \"question\": \"What is data science?\",\n",
+        "        \"answer\": \"Data Science combines statistics, programming, and machine learning to extract meaningful insights from data.\"\n",
+        "    }\n",
+        "]\n",
+        "\n",
+        "print(\"Total FAQs:\", len(faqs))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "kDpIzes5fe1E",
+        "outputId": "a4f1a8c6-c098-4c17-da8d-f26c93f1bfaf"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Total FAQs: 15\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "stop_words = set(stopwords.words('english'))\n",
+        "\n",
+        "lemmatizer = WordNetLemmatizer()\n",
+        "\n",
+        "def preprocess_text(text):\n",
+        "\n",
+        "    # Convert text into lowercase\n",
+        "    text = text.lower()\n",
+        "\n",
+        "    # Remove special characters and numbers\n",
+        "    text = re.sub(r'[^a-z\\s]', '', text)\n",
+        "\n",
+        "    # Tokenization\n",
+        "    words = nltk.word_tokenize(text)\n",
+        "\n",
+        "    # Remove stopwords and apply lemmatization\n",
+        "    processed_words = [\n",
+        "        lemmatizer.lemmatize(word)\n",
+        "        for word in words\n",
+        "        if word not in stop_words\n",
+        "    ]\n",
+        "\n",
+        "    return \" \".join(processed_words)\n",
+        "\n",
+        "\n",
+        "# Test preprocessing\n",
+        "sample = \"What is Artificial Intelligence?\"\n",
+        "\n",
+        "print(\"Original Text:\", sample)\n",
+        "print(\"Processed Text:\", preprocess_text(sample))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "cWeO6eGEfiOu",
+        "outputId": "5d0df2eb-5b36-48f5-b65a-31e76273ac2d"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Text: What is Artificial Intelligence?\n",
+            "Processed Text: artificial intelligence\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "questions = [faq[\"question\"] for faq in faqs]\n",
+        "\n",
+        "processed_questions = [\n",
+        "    preprocess_text(question)\n",
+        "    for question in questions\n",
+        "]\n",
+        "\n",
+        "print(\"FAQ questions processed successfully!\")\n",
+        "\n",
+        "print(processed_questions[:5])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8nJpm7QZfti-",
+        "outputId": "8455cd05-8bc0-4a40-d70d-b9191078f92a"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "FAQ questions processed successfully!\n",
+            "['artificial intelligence', 'machine learning', 'deep learning', 'natural language processing', 'python']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "vectorizer = TfidfVectorizer()\n",
+        "\n",
+        "faq_vectors = vectorizer.fit_transform(processed_questions)\n",
+        "\n",
+        "print(\"TF-IDF vectorization completed!\")\n",
+        "\n",
+        "print(\"Vector shape:\", faq_vectors.shape)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ZmiK1rT6fv96",
+        "outputId": "9a6a7523-2933-4b31-8e57-74d8cc3d983b"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "TF-IDF vectorization completed!\n",
+            "Vector shape: (15, 22)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def chatbot_response(user_question):\n",
+        "\n",
+        "    # Preprocess user input\n",
+        "    processed_input = preprocess_text(user_question)\n",
+        "\n",
+        "    # Check for empty input\n",
+        "    if not processed_input.strip():\n",
+        "        return \"Please enter a valid question.\"\n",
+        "\n",
+        "    # Convert user question into TF-IDF vector\n",
+        "    user_vector = vectorizer.transform([processed_input])\n",
+        "\n",
+        "    # Calculate cosine similarity\n",
+        "    similarity_scores = cosine_similarity(\n",
+        "        user_vector,\n",
+        "        faq_vectors\n",
+        "    )\n",
+        "\n",
+        "    # Find the most similar FAQ\n",
+        "    best_match_index = np.argmax(similarity_scores)\n",
+        "\n",
+        "    # Get similarity score\n",
+        "    best_score = similarity_scores[0][best_match_index]\n",
+        "\n",
+        "    # Set minimum similarity threshold\n",
+        "    if best_score < 0.20:\n",
+        "        return \"Sorry, I couldn't find a suitable answer. Please try asking another question.\"\n",
+        "\n",
+        "    # Return the best matching answer\n",
+        "    return faqs[best_match_index][\"answer\"]\n",
+        "\n",
+        "\n",
+        "print(\"Chatbot model is ready!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "s8MG9p9EfzVn",
+        "outputId": "ad6072d0-4500-493d-80d7-9a841c652889"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Chatbot model is ready!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "test_questions = [\n",
+        "    \"Explain artificial intelligence\",\n",
+        "    \"What do you mean by machine learning?\",\n",
+        "    \"Tell me about deep learning\",\n",
+        "    \"What is NLP?\",\n",
+        "    \"Explain neural networks\"\n",
+        "]\n",
+        "\n",
+        "for question in test_questions:\n",
+        "\n",
+        "    print(\"\\nUser:\", question)\n",
+        "\n",
+        "    print(\"Bot:\", chatbot_response(question))\n",
+        "\n",
+        "    print(\"-\" * 60)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "74m5pqJzg3Cl",
+        "outputId": "3b249d2a-2284-4c15-ee3a-43aaa90a3a79"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "User: Explain artificial intelligence\n",
+            "Bot: Artificial Intelligence (AI) is a branch of computer science that enables machines to perform tasks that normally require human intelligence.\n",
+            "------------------------------------------------------------\n",
+            "\n",
+            "User: What do you mean by machine learning?\n",
+            "Bot: Machine Learning is a subset of AI that allows computers to learn from data and improve their performance without being explicitly programmed.\n",
+            "------------------------------------------------------------\n",
+            "\n",
+            "User: Tell me about deep learning\n",
+            "Bot: Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers to learn complex patterns.\n",
+            "------------------------------------------------------------\n",
+            "\n",
+            "User: What is NLP?\n",
+            "Bot: Sorry, I couldn't find a suitable answer. Please try asking another question.\n",
+            "------------------------------------------------------------\n",
+            "\n",
+            "User: Explain neural networks\n",
+            "Bot: A Neural Network is a machine learning model inspired by the human brain. It consists of interconnected nodes that process information.\n",
+            "------------------------------------------------------------\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def chat_function(message, history):\n",
+        "\n",
+        "    response = chatbot_response(message)\n",
+        "\n",
+        "    return response\n",
+        "\n",
+        "\n",
+        "demo = gr.ChatInterface(\n",
+        "    fn=chat_function,\n",
+        "    title=\"AI & Machine Learning FAQ Chatbot\",\n",
+        "    description=\"Ask me anything about Artificial Intelligence, Machine Learning, Deep Learning, and NLP!\",\n",
+        "    examples=[\n",
+        "        \"What is Artificial Intelligence?\",\n",
+        "        \"Explain Machine Learning\",\n",
+        "        \"What is Deep Learning?\",\n",
+        "        \"What is NLP?\",\n",
+        "        \"What is a Neural Network?\"\n",
+        "    ],\n",
+        "    chatbot=gr.Chatbot(\n",
+        "        height=450,\n",
+        "        placeholder=\"Ask your question here...\"\n",
+        "    ),\n",
+        "    textbox=gr.Textbox(\n",
+        "        placeholder=\"Type your question...\",\n",
+        "        container=False\n",
+        "    )\n",
+        ")\n",
+        "\n",
+        "demo.launch(share=True)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 611
+        },
+        "id": "3QK4hKkBhNvD",
+        "outputId": "d3c784d8-df7e-40b4-a886-4771d264ab73"
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Colab notebook detected. To show errors in colab notebook, set debug=True in launch()\n",
+            "* Running on public URL: https://0db1135da2aa0c3327.gradio.live\n",
+            "\n",
+            "This share link is temporary and will last for up to 1 week (best effort). For free permanent hosting and GPU upgrades, run `gradio deploy` from the terminal in the working directory to deploy to Hugging Face Spaces (https://huggingface.co/spaces)\n"
+          ]
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "<div><iframe src=\"https://0db1135da2aa0c3327.gradio.live\" width=\"100%\" height=\"500\" allow=\"autoplay; camera; microphone; clipboard-read; clipboard-write;\" frameborder=\"0\" allowfullscreen></iframe></div>"
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": []
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    }
+  ]
+}
