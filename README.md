@@ -84,18 +84,5 @@ What are your support hours?,Our support team is available Monday to Friday, 9 A
 4. **Match:** The user's question goes through the same preprocessing and vectorizing. Cosine similarity is computed against every FAQ.
 5. **Respond:** The answer to the highest-scoring FAQ is returned. If the score is below the threshold (for example 0.3), the bot says it didn't understand.
 
-## Example Code
-
-```python
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-
-def get_answer(user_q, vectorizer, faq_vectors, answers, threshold=0.3):
-    q_vec = vectorizer.transform([preprocess(user_q)])
-    scores = cosine_similarity(q_vec, faq_vectors)[0]
-    best = scores.argmax()
-    if scores[best] < threshold:
-        return "Sorry, I couldn't find an answer. Please rephrase your question."
-    return answers[best]
 
 
