@@ -76,6 +76,26 @@ What are your support hours?,Our support team is available Monday to Friday, 9 A
 <img width="1901" height="772" alt="Screenshot 2026-12-26 190836" src="https://github.com/user-attachments/assets/8b451991-9df7-47a6-9beb-2804878023dc" />
 <img width="1868" height="762" alt="Screenshot 2026-12-26 190743" src="https://github.com/user-attachments/assets/6b98edce-e63e-437a-914b-e4e43ab9bdf1" />
 
+## How It Works
 
+1. **Collect:** FAQs are loaded from the CSV file.
+2. **Preprocess:** Each question is lowercased, cleaned, tokenized, stripped of stopwords and lemmatized.
+3. **Vectorize:** The cleaned FAQ questions are converted into TF-IDF vectors.
+4. **Match:** The user's question goes through the same preprocessing and vectorizing. Cosine similarity is computed against every FAQ.
+5. **Respond:** The answer to the highest-scoring FAQ is returned. If the score is below the threshold (for example 0.3), the bot says it didn't understand.
+
+## Example Code
+
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+def get_answer(user_q, vectorizer, faq_vectors, answers, threshold=0.3):
+    q_vec = vectorizer.transform([preprocess(user_q)])
+    scores = cosine_similarity(q_vec, faq_vectors)[0]
+    best = scores.argmax()
+    if scores[best] < threshold:
+        return "Sorry, I couldn't find an answer. Please rephrase your question."
+    return answers[best]
 
 
